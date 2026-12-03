@@ -32,13 +32,13 @@ const PaginationButton = styled.button<PaginationButtonProps>`
   ${({ $active }) =>
     $active
       ? css`
-    background-color: var(--color-brand-600)
-    color: var(--color-brand-50)'
-  `
+          background-color: var(--color-brand-600);
+          color: var(--color-brand-50);
+        `
       : css`
-    background-color: var(--color-grey-50)
-    color: inherit'
-  `}
+          background-color: var(--color-grey-50);
+          color: inherit;
+        `}
   border: none;
   border-radius: var(--border-radius-sm);
   font-weight: 500;
@@ -67,6 +67,10 @@ const PaginationButton = styled.button<PaginationButtonProps>`
   &:hover:not(:disabled) {
     background-color: var(--color-brand-600);
     color: var(--color-brand-50);
+  }
+
+  &:disabled {
+    opacity: 0.5;
   }
 `
 
