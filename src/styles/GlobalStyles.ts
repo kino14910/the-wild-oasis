@@ -1,4 +1,5 @@
 import { createGlobalStyle } from 'styled-components'
+import misanRegular from '@/assets/MiSans-Regular.ttf'
 
 const GlobalStyles = createGlobalStyle`
 :root {
@@ -111,7 +112,7 @@ const GlobalStyles = createGlobalStyle`
 
 @font-face {
   font-family: 'Misans';
-  src: url('../assets/fonts/Misan-Regular.ttf') format('truetype');
+  src: url(${misanRegular}) format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;

@@ -35,7 +35,7 @@ npm run dev
 | 变量 | 说明 |
 | --- | --- |
 | `VITE_API_BASE_URL` | 共享业务 API 地址 |
-| `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` | Supabase 公开信息（仅登录/身份） |
+| `VITE_SUPABASE_URL` / `VITE_SUPABASE_KEY` | Supabase 公开信息（仅登录/身份） |
 
 ## 角色说明
 
@@ -61,8 +61,10 @@ npm run build       # vite build
 npm run build   # 输出 dist/
 ```
 
-- 配置 `VITE_API_BASE_URL` 为生产 API 地址；确认 SPA 路由回退（所有路径返回 index.html）。
-- 跨源访问需在 API 侧允许该 Origin；生产环境建议给管理后台单独域名。
+- 配置 `VITE_API_BASE_URL` 为共享 API 所在 Next.js 应用的**源地址**（如 `https://the-wild-oasis-client.vercel.app`，不带 `/api`、不带尾斜杠）。Vite 会在构建时把该值写入 JS 包，修改后必须重新构建/重新部署。
+- 静态托管没有 `/api/*` 路由。若该变量未设置，生产包会直接报 `VITE_API_BASE_URL is not configured for this deployment`，而不是把请求发到当前域名产生 404。
+- 跨源访问需在 Next.js 应用侧把后台域名加入 `ADMIN_ORIGINS`（逗号分隔）；生产环境建议给管理后台单独域名。
+- 字体等静态资源放在 `src/assets/` 并通过相对路径引用，构建后由 Vite 生成带 hash 的资源文件；不要手写 `/assets/fonts/...` 这类运行时路径。
 
 ## 设计决策
 

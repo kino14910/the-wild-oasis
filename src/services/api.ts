@@ -1,8 +1,17 @@
 import { supabase } from '@/integrations/supabase'
 
+// The admin app is a separate deployment. Falling back to localhost in a
+// production build hides configuration errors behind CORS/404 noise.
 const API_BASE_URL =
-  (import.meta.env.VITE_API_BASE_URL as string | undefined) ??
-  'http://localhost:3000'
+  import.meta.env.VITE_API_BASE_URL ??
+  (import.meta.env.DEV ? 'http://localhost:3000' : undefined)
+
+function apiUrl(path: string): string {
+  if (!API_BASE_URL) {
+    throw new Error('VITE_API_BASE_URL is not configured for this deployment')
+  }
+  return `${API_BASE_URL.replace(/\/$/, '')}${path}`
+}
 
 export class ApiError extends Error {
   constructor(
@@ -32,7 +41,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   if (token) headers.Authorization = `Bearer ${token}`
   if (options.body !== undefined) headers['Content-Type'] = 'application/json'
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetch(apiUrl(path), {
     method: options.method ?? 'GET',
     headers,
     body: options.formData
